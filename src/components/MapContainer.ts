@@ -196,6 +196,10 @@ export class MapContainer {
   }
 
   public resize(): void {
+    if (this.useGlobe) {
+      this.globeMap?.resize();
+      return;
+    }
     if (this.useDeckGL) {
       this.deckGLMap?.resize();
     } else {
@@ -693,8 +697,12 @@ export class MapContainer {
 
   public destroy(): void {
     this.resizeObserver?.disconnect();
-    this.globeMap?.destroy();
-    this.deckGLMap?.destroy();
-    this.svgMap?.destroy();
+    if (this.useGlobe) {
+      this.globeMap?.destroy();
+    } else if (this.useDeckGL) {
+      this.deckGLMap?.destroy();
+    } else {
+      this.svgMap?.destroy();
+    }
   }
 }
