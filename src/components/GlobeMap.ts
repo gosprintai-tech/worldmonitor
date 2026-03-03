@@ -987,6 +987,7 @@ export class GlobeMap {
       { key: 'outages',      label: 'Internet Outages',       icon: '&#128225;' },
       { key: 'cyberThreats', label: 'Cyber Threats',          icon: '&#128737;' },
       { key: 'gpsJamming',   label: 'GPS Jamming',            icon: '&#128225;' },
+      { key: 'ciiChoropleth', label: 'CII Instability',       icon: '&#127758;' },
       { key: 'dayNight',     label: 'Day / Night',            icon: '&#127763;' },
     ];
 
