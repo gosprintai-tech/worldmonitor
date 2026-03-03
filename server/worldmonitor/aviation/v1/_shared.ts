@@ -14,6 +14,18 @@ import {
 } from '../../../../src/config/airports';
 import { CHROME_UA } from '../../../_shared/constants';
 
+/**
+ * Defensive parser for repeated-string query params.
+ * The sebuf codegen assigns `params.get("airports")` (a string) to a field
+ * typed as `string[]`.  At runtime `req.airports` may therefore be a
+ * comma-separated string rather than an actual array.
+ */
+export function parseStringArray(raw: unknown): string[] {
+  if (Array.isArray(raw)) return raw.filter(Boolean);
+  if (typeof raw === 'string' && raw.length > 0) return raw.split(',').filter(Boolean);
+  return [];
+}
+
 // ---------- Constants ----------
 
 export const FAA_URL = 'https://nasstatus.faa.gov/api/airport-status-information';
@@ -350,7 +362,7 @@ export interface NotamClosureResult {
   notamsByIcao: Map<string, string>;
 }
 
-function getRelayBaseUrl(): string | null {
+export function getRelayBaseUrl(): string | null {
   const relayUrl = process.env.WS_RELAY_URL;
   if (!relayUrl) return null;
   return relayUrl
@@ -359,7 +371,7 @@ function getRelayBaseUrl(): string | null {
     .replace(/\/$/, '');
 }
 
-function getRelayHeaders(): Record<string, string> {
+export function getRelayHeaders(extra: Record<string, string> = {}): Record<string, string> {
   const headers: Record<string, string> = { 'User-Agent': CHROME_UA };
   const relaySecret = process.env.RELAY_SHARED_SECRET;
   if (relaySecret) {
